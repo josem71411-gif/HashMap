@@ -26,5 +26,21 @@ public class InventoryApp {
         System.out.println("Goodbye");
     }
 
+    public static void loadInventory(HashMap<String, ArrayList<Product>> inventory){
+        try {
+            BufferedReader reader = new BufferedReader(new FileReader("inventory.csv"));
+            String line;
+            while ((line=reader.readLine()) !=null){
+                String[] parts = line.split("\\|");
+
+                String id = parts[0];
+                String name = parts[1];
+                double price = Double.parseDouble(parts[2]);
+
+                Product product = new Product(id, name, price);
+            }
+        }
+    }
+
 
 }
